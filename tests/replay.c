@@ -26,7 +26,7 @@ static void type_line(void)
     static const char *const ends[] = { "\n", "\n", "\n", "\r\n", "\r" };
     char b[400] = "", w[64];
     if (rnd(12) == 0) { for (int m = 40 + rnd(30); m > 0; m--) strcat(b, "a"); if (rnd(2)) strcat(b, "\b\b\b\b"); }
-    else if (rnd(2)) { snprintf(b, sizeof b, "set %s %d", words[3 + rnd(3)], (int)rnd(rnd(2) ? 1200 : 130) - 20); }
+    else if (rnd(2)) { const char *name = words[3 + rnd(3)]; uint32_t top = rnd(2) ? 1200 : 130; snprintf(b, sizeof b, "set %s %d", name, (int)rnd(top) - 20);   /* 分開呼叫，順序才不會隨編譯器改變 */ }
     else for (int n = 1 + rnd(3); n > 0; n--) { word(w); strcat(b, w); if (n > 1) strcat(b, rnd(6) ? " " : " \t "); }
     if (rnd(8) == 0) strcat(b, "zz\b\x7f");
     strcat(b, ends[rnd(COUNT(ends))]);
